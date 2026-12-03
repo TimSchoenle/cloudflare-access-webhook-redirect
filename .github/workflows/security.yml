@@ -45,5 +45,9 @@ jobs:
       - name: Run jactionlint
         uses: TimSchoenle/actions/actions/security/jactionlint@0b3967d3d992d12aa88da1f8facf412b162d5ab2 # tag=actions-security-jactionlint-v1.1.4
         with:
-          online: 'true'
+          # Offline on pull requests: every run in the repository shares the job token's 1,000 API
+          # requests an hour, a stack of pull requests exhausts them, and a lookup skipped for the
+          # rate limit turns the run red. The push to the default branch, the weekly run and a
+          # manual run still check online.
+          online: ${{ github.event_name == 'pull_request' && 'false' || 'true' }}
           strict-exit: 'true'
