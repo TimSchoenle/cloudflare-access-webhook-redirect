@@ -27,6 +27,7 @@ jobs:
   # below already ran on the commits being released, so the suites skip on them. `release-pr`
   # decides that once; the gated jobs read its `skip` output. A skipped job satisfies a required
   # check, so the pull request stays mergeable.
+  # `!cancelled()` keeps a failed `release-pr` from skipping them: the suites then run.
   # `check` still runs: it compiles the crate at the new version, and with Dependency Review it is
   # what still guards the version bump and its Cargo.lock entry.
   release-pr:
@@ -97,7 +98,7 @@ jobs:
       (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
       || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-      && needs.release-pr.outputs.skip != 'true'
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout the code
@@ -116,7 +117,7 @@ jobs:
   test:
     name: Test
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -133,7 +134,7 @@ jobs:
   clippy:
     name: Clippy
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -151,7 +152,7 @@ jobs:
   doc:
     name: Doc
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -193,7 +194,7 @@ jobs:
       (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
       || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-      && needs.release-pr.outputs.skip != 'true'
+      && needs.release-pr.outputs.skip != 'true' && !cancelled() && needs.check.result == 'success' && needs.doc.result == 'success'
     permissions:
       contents: read # Required to checkout the code
       security-events: write # Required to upload Trivy scan results
