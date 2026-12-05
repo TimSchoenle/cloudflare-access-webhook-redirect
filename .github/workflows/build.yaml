@@ -366,6 +366,29 @@ jobs:
           sarif-category: trivy-${{ matrix.arch }} # Keeps the per-architecture scans from overwriting each other
           comment: summary
 
+  # The `master` ruleset requires each `Docker Build and Test (<arch>)` context. A job skipped by its
+  # `if` never expands its matrix, so those contexts would never report on a release-please pull
+  # request and it could not merge. This stand-in reports them, under the same name and matrix,
+  # only when `docker-build-test` skips for that reason.
+  docker-build-test-release-pr:
+    name: Docker Build and Test (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: release-pr
+    if: needs.release-pr.outputs.skip == 'true'
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    permissions: {}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - name: Skipped on a release-please pull request
+        run: echo "The Docker suite already ran on the commits being released."
+
   image-size-report:
     name: Image Size Report
     # `always()`, so one failed leg does not cost the table the rows of the other. A leg that
