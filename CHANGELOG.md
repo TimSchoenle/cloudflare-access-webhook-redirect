@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.11](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.10...v2.3.11) (2026-12-05)
+
+
+### Dependencies
+
+* **deps:** update rust crate http to v1.6.0 ([#694](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/694)) ([efcd0ea](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/efcd0ea15ab24a6e2dd38b24505038f9f37faa5c))
+
 ## [2.3.10](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.9...v2.3.10) (2026-12-01)
 
 
