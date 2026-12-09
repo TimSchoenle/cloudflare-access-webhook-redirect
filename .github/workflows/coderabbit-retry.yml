@@ -41,7 +41,7 @@ jobs:
             api.github.com:443
 
       - name: Retry Rate-Limited CodeRabbit Reviews
-        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@814f27d3be2af8d76f8e9cb64ff5353471592c5b # tag=actions-maintenance-trigger-coderabbit-review-v2.1.0
+        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@4407974a19e966be7066bb705d02e0c11d971fcc # tag=actions-maintenance-trigger-coderabbit-review-v3.0.0
         with:
           token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
           retry_rate_limited: 'true'
