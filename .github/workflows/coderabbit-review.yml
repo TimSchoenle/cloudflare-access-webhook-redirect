@@ -53,6 +53,6 @@ jobs:
             api.github.com:443
 
       - name: Trigger CodeRabbit Review
-        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@0b3967d3d992d12aa88da1f8facf412b162d5ab2 # tag=actions-maintenance-trigger-coderabbit-review-v2.0.3
+        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@814f27d3be2af8d76f8e9cb64ff5353471592c5b # tag=actions-maintenance-trigger-coderabbit-review-v2.1.0
         with:
           token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
