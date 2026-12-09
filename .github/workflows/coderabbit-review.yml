@@ -6,6 +6,8 @@ name: CodeRabbit Review
 # CodeRabbit reviews the head after the generated files are committed. The action reads the pull
 # request from the event and skips it when its head has moved since, when it is a draft or a bot's,
 # and when it targets another branch than the default.
+# The exception is a pull request stacked on others that lead to the default branch: it is asked
+# about once every pull request below it is reviewed on its current head.
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] -- no checkout, no code from the pull request; see above
     workflows: [Generate]
@@ -53,6 +55,6 @@ jobs:
             api.github.com:443
 
       - name: Trigger CodeRabbit Review
-        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@814f27d3be2af8d76f8e9cb64ff5353471592c5b # tag=actions-maintenance-trigger-coderabbit-review-v2.1.0
+        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@4407974a19e966be7066bb705d02e0c11d971fcc # tag=actions-maintenance-trigger-coderabbit-review-v3.0.0
         with:
           token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
