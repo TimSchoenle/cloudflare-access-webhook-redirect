@@ -1,0 +1,42 @@
+name: CodeRabbit Retry
+
+# Asks CodeRabbit again on every open pull request it turned down on its review allowance, once the
+# cooldown it named has passed. CodeRabbit does not come back on its own, and CodeRabbit Review only
+# asks again on the next push. A schedule runs this file from the default branch, so no pull request
+# can change the job that holds the token, and nothing from a pull request is checked out or run.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+# One sweep at a time, so two runs cannot both post on the same pull request.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  retry-review:
+    name: Retry Rate-Limited CodeRabbit Reviews
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The same environment as CodeRabbit Review: CODERABBIT_TRIGGER_TOKEN is an environment secret,
+    # and the environment deploys from the default branch only.
+    environment:
+      name: coderabbit
+      deployment: false
+    permissions: {} # the comment is posted with the token, not github.token
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+
+      - name: Retry Rate-Limited CodeRabbit Reviews
+        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@814f27d3be2af8d76f8e9cb64ff5353471592c5b # tag=actions-maintenance-trigger-coderabbit-review-v2.1.0
+        with:
+          token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
+          retry_rate_limited: 'true'
