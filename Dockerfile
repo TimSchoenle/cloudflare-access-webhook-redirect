@@ -10,7 +10,7 @@ RUN apk add --no-cache musl-dev pkgconfig openssl-dev openssl-libs-static upx
 # unauthenticated `releases/latest` API call returned: a rate-limited call returned `null` and
 # failed the build, and two builds of one commit could ship different CLIs. The index is
 # multi-platform, so BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.3@sha256:7fe8fcbe80d4f3b9b23eb2f157e06aee06dc81554d4fc4fce823805c29ebd00d \
+COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
     /bin/sentry-cli /usr/local/bin/sentry-cli
 
 # CI never supplies the upload token, so without this a CLI that cannot start on the build
