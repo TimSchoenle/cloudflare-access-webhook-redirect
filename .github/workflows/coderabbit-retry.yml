@@ -34,14 +34,14 @@ jobs:
     permissions: {} # the comment is posted with the token, not github.token
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
             api.github.com:443
 
       - name: Retry Rate-Limited CodeRabbit Reviews
-        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@4407974a19e966be7066bb705d02e0c11d971fcc # tag=actions-maintenance-trigger-coderabbit-review-v3.0.0
+        uses: TimSchoenle/actions/actions/maintenance/trigger-coderabbit-review@007ae8a761c2009c3489bad6ea20baf7df2c3906 # tag=actions-maintenance-trigger-coderabbit-review-v3.1.0
         with:
           token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
           retry_rate_limited: 'true'
