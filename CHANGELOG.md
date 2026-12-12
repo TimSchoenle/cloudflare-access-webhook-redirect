@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.12](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.11...v2.3.12) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** update rust crate serde to v1.0.230 ([#709](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/709)) ([2c8ca41](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/2c8ca412584aaae3bcb474ef563611682fac31ca))
+
 ## [2.3.11](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.10...v2.3.11) (2026-12-11)
 
 
