@@ -65,7 +65,7 @@ jobs:
       #   config.example.toml        `render`
       #   docs/config.contract.json  `render`
       - name: Commit Generated Files
-        uses: TimSchoenle/actions/actions/common/commit-generated-files@4b317a52f9db0db863efd057354526598a0b59a0 # tag=actions-common-commit-generated-files-v1.4.3
+        uses: TimSchoenle/actions/actions/common/commit-generated-files@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-common-commit-generated-files-v1.4.4
         with:
           client_id: ${{ secrets.ACTIONS_MAINTENANCE_APP_ID }}
           private_key: ${{ secrets.ACTIONS_MAINTENANCE_PRIVATE_KEY }}

@@ -49,7 +49,7 @@ jobs:
 
       - name: Auto Format
         id: format
-        uses: TimSchoenle/actions/actions/rust/auto-format@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-auto-format-v2.0.10
+        uses: TimSchoenle/actions/actions/rust/auto-format@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-auto-format-v2.0.11
         with:
           artifact_name: rust-auto-format
 
@@ -165,6 +165,6 @@ jobs:
             *.blob.core.windows.net:443
 
       - name: Generated Files Verdict
-        uses: TimSchoenle/actions/actions/common/generated-files-verdict@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-generated-files-verdict-v1.2.13
+        uses: TimSchoenle/actions/actions/common/generated-files-verdict@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-common-generated-files-verdict-v1.2.14
         with:
           needs: ${{ toJSON(needs) }}

@@ -77,7 +77,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Check
-        uses: TimSchoenle/actions/actions/rust/cargo-check@49acdef9979f343817ec2a85ddd25e5f34befc8b # tag=actions-rust-cargo-check-v2.0.0
+        uses: TimSchoenle/actions/actions/rust/cargo-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-cargo-check-v2.0.1
 
   # The upload authenticates with this job's OIDC token, so the job needs neither the `ci`
   # environment nor its `CODECOV_TOKEN`. `.github/codecov.yml` decides what the Codecov statuses
@@ -110,7 +110,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Coverage
-        uses: TimSchoenle/actions/actions/rust/coverage-codecov@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-coverage-codecov-v2.1.11
+        uses: TimSchoenle/actions/actions/rust/coverage-codecov@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-coverage-codecov-v2.1.12
         with:
           flags: rust
 
@@ -129,7 +129,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Test
-        uses: TimSchoenle/actions/actions/rust/test@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-test-v2.0.11
+        uses: TimSchoenle/actions/actions/rust/test@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-test-v2.0.12
 
   clippy:
     name: Clippy
@@ -147,7 +147,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Clippy
-        uses: TimSchoenle/actions/actions/rust/clippy@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-rust-clippy-v2.0.1
+        uses: TimSchoenle/actions/actions/rust/clippy@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-clippy-v2.0.2
 
   doc:
     name: Doc
@@ -359,7 +359,7 @@ jobs:
       # code-scanning alerts carry over instead of being orphaned under the derived
       # `trivy-linux-<arch>`.
       - name: Check Docker image
-        uses: TimSchoenle/actions/actions/docker/image-check@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-docker-image-check-v1.1.25
+        uses: TimSchoenle/actions/actions/docker/image-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-docker-image-check-v1.1.26
         with:
           image: ${{ env.IMAGE }}
           platform: ${{ matrix.platform }}
@@ -414,7 +414,7 @@ jobs:
           egress-policy: audit
 
       - name: Comment image sizes on PR
-        uses: TimSchoenle/actions/actions/docker/image-check-summary@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-docker-image-check-summary-v2.0.15
+        uses: TimSchoenle/actions/actions/docker/image-check-summary@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-docker-image-check-summary-v2.0.16
 
   dependency-review:
     name: Dependency Review

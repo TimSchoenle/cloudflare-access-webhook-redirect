@@ -277,7 +277,7 @@ jobs:
       # The registry is named: `oras`, which terrace-contract delegates to, reads the first
       # segment of a bare `user/repo` as a registry host.
       - name: Release the config contract
-        uses: TimSchoenle/actions/actions/terrace/release-contract@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-terrace-release-contract-v1.1.3
+        uses: TimSchoenle/actions/actions/terrace/release-contract@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-terrace-release-contract-v1.1.4
         with:
           # renovate: datasource=github-releases depName=TimSchoenle/terrace-config extractVersion=^terrace-contract-v(?<version>.+)$
           version: '0.15.1'
@@ -336,7 +336,7 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: TimSchoenle/actions/actions/helm/update-chart-version@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-helm-update-chart-version-v1.8.10
+      - uses: TimSchoenle/actions/actions/helm/update-chart-version@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-helm-update-chart-version-v1.8.11
         with:
           app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
