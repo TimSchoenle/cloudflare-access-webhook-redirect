@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
 
       - name: Run jactionlint
-        uses: TimSchoenle/actions/actions/security/jactionlint@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-security-jactionlint-v1.1.12
+        uses: TimSchoenle/actions/actions/security/jactionlint@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-security-jactionlint-v1.1.13
         with:
           # Offline on pull requests: every run in the repository shares the job token's 1,000 API
           # requests an hour, a stack of pull requests exhausts them, and a lookup skipped for the
