@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.3.12](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.11...v2.3.12) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** update rust crate actix-web to v4.23.0 ([#712](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/712)) ([aba4c76](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/aba4c76b2ed32bec16141cf4a234e0b5bb02f416))
+* **deps:** update rust crate actix-web to v4.23.1 ([#714](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/714)) ([1b663d5](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/1b663d58997ab005eee3df7001ebcbcf9cd2819c))
+* **deps:** update rust crate getset to v0.1.8 ([#715](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/715)) ([163c6af](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/163c6af3d765f5f9bc31fc40570246d838f29f87))
+* **deps:** update rust crate serde to v1.0.230 ([#709](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/709)) ([2c8ca41](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/2c8ca412584aaae3bcb474ef563611682fac31ca))
+* **deps:** update rust crate tokio to v1.54.2 ([#711](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/711)) ([5afb470](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/5afb470f439bb6cc7cb7cdd590a095dc7a62e539))
+* **deps:** update tokio-tracing monorepo ([f94ba9e](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/f94ba9e87d35a2ca1af3f7fae4cb5f6c563499ce))
+* **deps:** update tokio-tracing monorepo ([#716](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/716)) ([f94ba9e](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/f94ba9e87d35a2ca1af3f7fae4cb5f6c563499ce))
+
 ## [2.3.11](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.10...v2.3.11) (2026-12-11)
 
 
