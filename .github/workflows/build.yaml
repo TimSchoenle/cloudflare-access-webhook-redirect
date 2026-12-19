@@ -173,7 +173,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # One feature set is enough here: nothing in the crate documentation is behind a `cfg`, so
       # `--all-features` renders every page there is. `config-schema` only adds the generator.
@@ -274,7 +274,7 @@ jobs:
       # the build wrote, which is what lets it check the Dockerfile's region and the committed
       # document in the same pass as the image.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           # This job builds and loads a runtime image, and a restored cache is writable by any
           # branch: caching here is a path from a poisoned entry into a runtime artefact, which is
