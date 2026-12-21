@@ -38,6 +38,9 @@ jobs:
       # `tag_name` carries the `v` and `version` does not: image tags are `vX.Y.Z`, appVersion is `X.Y.Z`.
       version: ${{ steps.release.outputs.version }}
       body: ${{ steps.release.outputs.body }}
+      # The commit release-please released. Jobs check it out by sha: the release is a draft until
+      # `publish-release`, and GitHub creates a draft's tag only when it is published.
+      sha: ${{ steps.release.outputs.sha }}
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -57,10 +60,20 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
 
+      # `draft: true` in `release-please-config.json` is load-bearing and belongs to
+      # `publish-release`. This repository's releases are immutable: once one is published, no
+      # asset can be added, so a release published here could never carry the config contract
+      # `docker-release` attaches to it. A draft has no such lock, and no git tag either: GitHub
+      # creates the tag when `publish-release` publishes the draft.
+      #
+      # `skip-github-pull-request: true` follows from that. The pull-request half resolves the
+      # previous release by its tag, which does not exist yet while the release is a draft, so it
+      # runs in `release-pr`, after the draft is published.
       - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         id: release
         with:
           token: ${{ steps.generate_token.outputs.token }}
+          skip-github-pull-request: true
 
   docker-build:
     environment:
@@ -93,9 +106,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The tag release-please just cut, not the event commit: a queued run can release a
+          # The commit release-please released, not the event commit: a queued run can release a
           # newer merge than the one that triggered it.
-          ref: refs/tags/${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ needs.release-please.outputs.sha }}
           persist-credentials: false
 
       - name: Set up Docker Buildx
@@ -305,9 +318,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The tag release-please just cut, not the event commit: a queued run can release a
+          # The commit release-please released, not the event commit: a queued run can release a
           # newer merge than the one that triggered it.
-          ref: refs/tags/${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ needs.release-please.outputs.sha }}
           persist-credentials: false
 
       - name: Sentry Release
@@ -319,12 +332,95 @@ jobs:
           version: ${{ needs.release-please.outputs.tag_name }}
           environment: production
 
+  # Publishes the draft release-please created, once `docker-release` has attached the config
+  # contract to it. The order is the point: the release is immutable from the moment it is
+  # published, so publishing first would leave an asset upload that can never succeed. A failed
+  # `docker-release` leaves a draft and no tag, which a re-run of the failed jobs completes.
+  publish-release:
+    name: Publish Release
+    environment:
+      name: release
+      deployment: false
+    needs: [ release-please, docker-release ]
+    if: ${{ needs.release-please.outputs.release_created }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { }
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      # Publishing the draft is what creates the git tag, and the tag ruleset admits only the
+      # release bot, so this runs on the bot's token, not `GITHUB_TOKEN`. Narrowed to `contents`,
+      # which clearing the draft bit needs.
+      - name: Generate Bot Token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
+          # The changelog links, the next release-please run and anyone checking out the version
+          # all find this release by its tag, so a publish that left no tag behind fails here.
+          gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq '.object.sha'
+
+  # release-please's other half: the pull request proposing the next release. It resolves the
+  # previous release by its tag, which exists only once `publish-release` has published the draft.
+  # Run in the same process as the tagging half, it would find no tag, walk the entire history
+  # and propose a changelog (and version bump) built from every commit ever merged.
+  #
+  # On a push with nothing to release, `publish-release` is skipped and the previous tag is already
+  # in place, so this runs. On a release run where `publish-release` did not succeed, the new tag is
+  # missing and this is skipped; the next push after the release is published opens it.
+  release-pr:
+    name: Release PR
+    environment:
+      name: release
+      deployment: false
+    needs: [ release-please, publish-release ]
+    if: ${{ !cancelled() && needs.release-please.result == 'success' && (needs.publish-release.result == 'success' || (needs.publish-release.result == 'skipped' && needs.release-please.outputs.release_created != 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { }
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      # The same token and narrowing as `release-please`: a push made with `GITHUB_TOKEN` triggers
+      # no workflows, so the release pull request would never run CI.
+      - name: Generate Bot Token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        with:
+          token: ${{ steps.generate_token.outputs.token }}
+          skip-github-release: true
+
   helm-release:
     environment:
       name: release
       deployment: false
     name: Helm Release
-    needs: [ release-please, docker-release ]
+    needs: [ release-please, docker-release, publish-release ]
     if: ${{ needs.release-please.outputs.release_created }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
