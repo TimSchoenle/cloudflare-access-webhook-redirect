@@ -410,6 +410,25 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
 
+      # Only once the version the manifest records has a published release. A release run whose
+      # uploads or publish failed leaves that version a draft, and a release pull request proposed
+      # meanwhile would release the next version while this one is never published. Re-running the
+      # failed jobs of that release run publishes it and then opens the next release pull request.
+      - name: Refuse while the last release is unpublished
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          version="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.release-please-manifest.json?ref=${GITHUB_SHA}" \
+            -H 'Accept: application/vnd.github.raw' | jq -er '."."')"
+          tag="v${version}"
+          # `releases/tags/<tag>` returns published releases only; `.draft` is checked as well.
+          if ! draft="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.draft')" || [ "$draft" != "false" ]; then
+            echo "::error::${tag} is not confirmed published. If it is a draft, re-run the failed jobs of the release run that created it."
+            exit 1
+          fi
+
       - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ steps.generate_token.outputs.token }}
