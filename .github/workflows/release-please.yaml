@@ -424,10 +424,18 @@ jobs:
             -H 'Accept: application/vnd.github.raw' | jq -er '."."')"
           tag="v${version}"
           # `releases/tags/<tag>` returns published releases only; `.draft` is checked as well.
-          if ! draft="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.draft')" || [ "$draft" != "false" ]; then
-            echo "::error::${tag} is not confirmed published. If it is a draft, re-run the failed jobs of the release run that created it."
-            exit 1
-          fi
+          # Tried five times, ten seconds apart, so an API read that has not yet caught up with a
+          # publish made moments ago does not fail the run.
+          for attempt in 1 2 3 4 5; do
+            if draft="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.draft')" && [ "$draft" = "false" ]; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::${tag} is not confirmed published. If it is a draft, re-run the failed jobs of the release run that created it."
+          exit 1
 
       - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
