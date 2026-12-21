@@ -6,7 +6,7 @@
   "packages": {
     ".": {
       "exclude-paths": [".github"],
-      "draft": false,
+      "draft": true,
       "prerelease": false,
       "changelog-path": "CHANGELOG.md"
     }
