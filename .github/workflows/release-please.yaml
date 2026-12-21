@@ -420,7 +420,9 @@ jobs:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
         run: |
           set -euo pipefail
-          version="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.release-please-manifest.json?ref=${GITHUB_SHA}" \
+          # The default branch's head, which is the manifest release-please reads below; not this
+          # run's commit, which a re-run of an older run would still point at.
+          version="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.release-please-manifest.json" \
             -H 'Accept: application/vnd.github.raw' | jq -er '."."')"
           tag="v${version}"
           # `releases/tags/<tag>` returns published releases only; `.draft` is checked as well.
