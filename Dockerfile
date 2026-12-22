@@ -4,18 +4,6 @@
 # builds of one commit compile with different toolchain images and cargo-chef releases.
 FROM lukemathwalker/cargo-chef:latest-rust-alpine@sha256:c48fa69aff194617af79ddc9473a58b946068012721979a9aef9c3e1466ccbd8 AS chef
 RUN apk add --no-cache musl-dev pkgconfig openssl-dev openssl-libs-static upx
-
-# sentry-cli, for the debug-symbol upload in `builder`. Copied from Sentry's image pinned by digest,
-# which Renovate bumps like the other base images. It used to be downloaded from the tag an
-# unauthenticated `releases/latest` API call returned: a rate-limited call returned `null` and
-# failed the build, and two builds of one commit could ship different CLIs. The index is
-# multi-platform, so BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
-    /bin/sentry-cli /usr/local/bin/sentry-cli
-
-# CI never supplies the upload token, so without this a CLI that cannot start on the build
-# architecture would first fail in a release.
-RUN sentry-cli --version
 WORKDIR /app
 
 # The compiler `rust-toolchain.toml` pins, installed before any stage forks. Without it the
@@ -63,23 +51,40 @@ RUN cargo build --release --locked --target "$(cat /rust-target)" && \
     install -D "target/$(cat /rust-target)/release/cloudflare-access-webhook-redirect" /out/app && \
     rm -rf target
 
-# Upload debug symbols to Sentry before stripping
+# Upload debug symbols to Sentry before stripping.
+#
+# A stage of its own, on Sentry's image pinned by digest, which Renovate bumps like the other base
+# images. Since v4 the CLI is linked against glibc, so it cannot be copied into the Alpine stages
+# above. The index is multi-platform, so BuildKit picks the image for the architecture being built.
+FROM getsentry/sentry-cli:4.9.0@sha256:515b091acc4582709f6aefe649223b7fa9236e38a0999640adf543d9d22b53f0 AS symbols
+
+# CI never supplies the upload token, so without this a CLI that cannot start on the build
+# architecture would first fail in a release.
+RUN sentry --version
+
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 ARG VERSION
 
+# The sources are mounted at the paths they were compiled from, which is where `--include-sources`
+# looks for the files the debug information names.
 RUN --mount=type=secret,id=sentry_token \
+    --mount=type=bind,from=builder,source=/out,target=/out \
+    --mount=type=bind,from=builder,source=/app,target=/app \
+    --mount=type=bind,from=builder,source=/usr/local/cargo/registry,target=/usr/local/cargo/registry \
     if [ -f /run/secrets/sentry_token ]; then \
-        sentry-cli debug-files upload \
-            --auth-token $(cat /run/secrets/sentry_token) \
-            --org ${SENTRY_ORG} \
-            --project ${SENTRY_PROJECT} \
+        SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_token)" \
+        sentry debug-file upload \
+            "${SENTRY_ORG}/${SENTRY_PROJECT}" \
             --include-sources \
             /out/app; \
     fi
 
-# Strip and compress after uploading symbols
-RUN strip --strip-all /out/app && \
+# Strip and compress after uploading symbols. Nothing is read from the mount: it makes this stage,
+# and with it the runtime image, depend on the upload, which BuildKit would otherwise skip.
+FROM builder AS packed
+RUN --mount=type=bind,from=symbols,source=/work,target=/symbols \
+    strip --strip-all /out/app && \
     upx --best --lzma /out/app
 
 # The configuration contract: every key this image's binary reads, in the shape a deployment can
@@ -179,7 +184,7 @@ COPY --from=env  /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=contract-builder /out/contract.json /config/contract.json
 
 WORKDIR /app
-COPY --from=builder --chmod=555 /out/app ./app
+COPY --from=packed --chmod=555 /out/app ./app
 
 USER 10001:10001
 
