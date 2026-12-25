@@ -63,14 +63,14 @@ jobs:
 
       - name: Collect the README payload
         id: variables
-        uses: TimSchoenle/actions/actions/common/readme-variables@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-readme-variables-v2.1.14
+        uses: TimSchoenle/actions/actions/common/readme-variables@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-readme-variables-v2.1.15
         with:
           branch: ${{ github.event.repository.default_branch }}
           extra: ${{ steps.config.outputs.json }}
 
       # Writes nothing; fails with the first differing line when README.md is stale.
       - name: Verify README.md is current
-        uses: TimSchoenle/actions/actions/common/render-template@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-render-template-v3.0.14
+        uses: TimSchoenle/actions/actions/common/render-template@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-render-template-v3.0.15
         with:
           template: .github/templates/README.md.hbs
           output: README.md
@@ -94,7 +94,7 @@ jobs:
       # half: it reports a renamed key without waiting for a container build. The expensive half
       # is `build.yaml`, which runs the same action against the image it just built.
       - name: Verify the configuration contract
-        uses: TimSchoenle/actions/actions/rust/config-contract@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-config-contract-v2.0.14
+        uses: TimSchoenle/actions/actions/rust/config-contract@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-rust-config-contract-v2.0.15
         with:
           features: config-schema
           image: ''

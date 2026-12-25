@@ -120,14 +120,14 @@ jobs:
       # fail the gate for a reason absent from the diff.
       - name: Collect the README payload
         id: variables
-        uses: TimSchoenle/actions/actions/common/readme-variables@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-readme-variables-v2.1.14
+        uses: TimSchoenle/actions/actions/common/readme-variables@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-readme-variables-v2.1.15
         with:
           branch: ${{ github.event.repository.default_branch }}
           extra: ${{ steps.config.outputs.json }}
 
       # Written, not committed: the commit is generate-commit.yaml's, over every generated file at once.
       - name: Render the README
-        uses: TimSchoenle/actions/actions/common/render-template@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-render-template-v3.0.14
+        uses: TimSchoenle/actions/actions/common/render-template@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-render-template-v3.0.15
         with:
           template: .github/templates/README.md.hbs
           output: README.md
@@ -138,7 +138,7 @@ jobs:
       # same list as its allowlist and refuses a patch touching anything outside it.
       - name: Create Patch
         id: patch
-        uses: TimSchoenle/actions/actions/common/create-patch@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-common-create-patch-v2.1.6
+        uses: TimSchoenle/actions/actions/common/create-patch@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-create-patch-v2.1.7
         with:
           artifact_name: docs-render
           paths: README.md config.example.toml docs/config.contract.json
@@ -165,6 +165,6 @@ jobs:
             *.blob.core.windows.net:443
 
       - name: Generated Files Verdict
-        uses: TimSchoenle/actions/actions/common/generated-files-verdict@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-common-generated-files-verdict-v1.2.14
+        uses: TimSchoenle/actions/actions/common/generated-files-verdict@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-common-generated-files-verdict-v1.2.15
         with:
           needs: ${{ toJSON(needs) }}

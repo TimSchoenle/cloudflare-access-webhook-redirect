@@ -41,6 +41,6 @@ jobs:
           persist-credentials: false
 
       - name: Run CodeQL
-        uses: TimSchoenle/actions/actions/security/codeql@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-security-codeql-v1.1.18
+        uses: TimSchoenle/actions/actions/security/codeql@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-security-codeql-v1.1.19
         with:
           language: ${{ matrix.language }}

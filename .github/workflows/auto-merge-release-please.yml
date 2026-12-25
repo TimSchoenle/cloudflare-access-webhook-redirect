@@ -50,7 +50,7 @@ jobs:
           permission-pull-requests: write # to list the pull requests and approve them
 
       - name: Approve and Auto-merge
-        uses: TimSchoenle/actions/actions/maintenance/timed-auto-merge@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-maintenance-timed-auto-merge-v3.1.8
+        uses: TimSchoenle/actions/actions/maintenance/timed-auto-merge@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-maintenance-timed-auto-merge-v3.1.9
         with:
           token: ${{ steps.token.outputs.token }}
           trusted_authors: '253958393,248313786' # actions-maintenance-bot, automatic-release-manager
