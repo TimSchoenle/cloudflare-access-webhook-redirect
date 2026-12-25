@@ -63,7 +63,7 @@ jobs:
           permission-pull-requests: write # to read the pull request and its commits, and to approve it
 
       - name: Auto-approve Renovate PRs
-        uses: TimSchoenle/actions/actions/maintenance/auto-approve-pr@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-maintenance-auto-approve-pr-v3.0.14
+        uses: TimSchoenle/actions/actions/maintenance/auto-approve-pr@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-maintenance-auto-approve-pr-v3.0.15
         with:
           token: ${{ steps.token.outputs.token }}
           pr_url: ${{ github.server_url }}/${{ github.repository }}/pull/${{ github.event.workflow_run.pull_requests[0].number }}
