@@ -2501,8 +2501,8 @@ dependencies = [
 
 [[package]]
 name = "terrace-config"
-version = "0.20.1"
-source = "git+https://github.com/TimSchoenle/terrace-config?tag=v0.20.1#4ac7e1f6856cc68047d078d8f310c8b460489101"
+version = "0.20.2"
+source = "git+https://github.com/TimSchoenle/terrace-config?tag=v0.20.2#df5780246ca40eede85ceda56a5f7424b92c5a4a"
 dependencies = [
  "figment",
  "notify",
