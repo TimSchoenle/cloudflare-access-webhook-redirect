@@ -2,7 +2,7 @@
   "terrace_contract": 1,
   "producer": {
     "name": "terrace-config",
-    "version": "0.20.1",
+    "version": "0.20.2",
     "loader": "figment"
   },
   "app": {
