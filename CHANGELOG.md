@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.3.13](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.12...v2.3.13) (2026-12-26)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#722](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/722)) ([a78a702](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/a78a702f481565cba3630e849ae32c56eace898a))
+* **deps:** lock file maintenance ([#723](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/723)) ([064ce64](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/064ce6448f4fe9cf7325ae8d04aae8b1a529eb22))
+* **deps:** lock file maintenance ([#724](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/724)) ([547b6e0](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/547b6e07397eca4b41e98f70b111a5bb8b6dbdbc))
+* **deps:** update alpine:3.25 docker digest to deacde4 ([#718](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/718)) ([bac0b05](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/bac0b05948c2b61ba1b4ef68eabc0191234c1287))
+* **deps:** update getsentry/sentry-cli docker tag to v4 ([#700](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/700)) ([1f9ae7f](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/1f9ae7fda1e3e9ca2da7e88cfe8f4d5b0e3f0700))
+* **deps:** update rust crate actix-web to v4.24.2 ([#721](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/721)) ([61eaaa1](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/61eaaa1a4bf36632918dbabeeb1b23059516e56b))
+* **deps:** update rust crate terrace-config to v0.20.2 ([#731](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/731)) ([e62e42d](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/e62e42d85c43935260fbfdf2117445a5fdfb7f14))
+
 ## [2.3.12](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.11...v2.3.12) (2026-12-19)
 
 
