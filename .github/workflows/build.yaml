@@ -110,7 +110,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Coverage
-        uses: TimSchoenle/actions/actions/rust/coverage-codecov@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-rust-coverage-codecov-v2.1.14
+        uses: TimSchoenle/actions/actions/rust/coverage-codecov@a912c7f4ca575ec774c791fb5f9dbb695f82c9e5 # tag=actions-rust-coverage-codecov-v2.1.15
         with:
           flags: rust
 
@@ -129,7 +129,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Test
-        uses: TimSchoenle/actions/actions/rust/test@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-rust-test-v2.0.14
+        uses: TimSchoenle/actions/actions/rust/test@a912c7f4ca575ec774c791fb5f9dbb695f82c9e5 # tag=actions-rust-test-v2.0.15
 
   clippy:
     name: Clippy
@@ -359,7 +359,7 @@ jobs:
       # code-scanning alerts carry over instead of being orphaned under the derived
       # `trivy-linux-<arch>`.
       - name: Check Docker image
-        uses: TimSchoenle/actions/actions/docker/image-check@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-docker-image-check-v1.1.27
+        uses: TimSchoenle/actions/actions/docker/image-check@a912c7f4ca575ec774c791fb5f9dbb695f82c9e5 # tag=actions-docker-image-check-v1.1.28
         with:
           image: ${{ env.IMAGE }}
           platform: ${{ matrix.platform }}
@@ -414,7 +414,7 @@ jobs:
           egress-policy: audit
 
       - name: Comment image sizes on PR
-        uses: TimSchoenle/actions/actions/docker/image-check-summary@6d3a21ef7d78ff5186a0e6adff94d5f73b5802b6 # tag=actions-docker-image-check-summary-v2.0.17
+        uses: TimSchoenle/actions/actions/docker/image-check-summary@a912c7f4ca575ec774c791fb5f9dbb695f82c9e5 # tag=actions-docker-image-check-summary-v2.0.18
 
   dependency-review:
     name: Dependency Review
