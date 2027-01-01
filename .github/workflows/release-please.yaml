@@ -469,7 +469,7 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: TimSchoenle/actions/actions/helm/update-chart-version@96140cbedef2f3e02d78c67171a611638a595031 # tag=actions-helm-update-chart-version-v1.8.15
+      - uses: TimSchoenle/actions/actions/helm/update-chart-version@f20d9abfdeddf8688303e9993a0a6cc2a5323ed2 # tag=actions-helm-update-chart-version-v1.8.16
         with:
           app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
