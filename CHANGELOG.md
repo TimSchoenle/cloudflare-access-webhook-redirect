@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.3.14](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.13...v2.3.14) (2027-01-02)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#735](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/735)) ([3afc54f](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/3afc54f6229cab0d14642792b489be52e7440830))
+* **deps:** update rust crate actix-web to v4.25.0 ([#734](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/734)) ([871a9fe](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/871a9fe9d671a3ba296501566fa55e18c5fc3375))
+* **deps:** update rust crate actix-web to v4.25.1 ([#742](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/742)) ([693e127](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/693e127ff610f13ca8d084a24d129115f4f781c6))
+* **deps:** update rust crate actix-web to v4.25.2 ([#743](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/743)) ([b855d1f](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/b855d1f51be651702fcfa3dd5f80f5334a532f4e))
+* **deps:** update rust crate reqwest to v0.13.6 ([#744](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/744)) ([405cd29](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/405cd293bbc32098003a6223d19e602ef5677054))
+* **deps:** update rust crate terrace-config to v0.20.3 ([#745](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/issues/745)) ([b75acb1](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/commit/b75acb1c426051127f772a06121d5e9ac54eb17a))
+
 ## [2.3.13](https://github.com/TimSchoenle/cloudflare-access-webhook-redirect/compare/v2.3.12...v2.3.13) (2026-12-27)
 
 
