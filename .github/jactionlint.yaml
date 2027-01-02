@@ -25,9 +25,9 @@ rules:
 ignores:
   # getsentry/action-release runs its Docker image by tag
   # (docker://ghcr.io/getsentry/action-release-image:<version>), so the commit pin cannot hold the
-  # image. Every release up to v3.8.0 does this; there is nothing to pin from here.
+  # image. Every release up to v3.9.2 does this; there is nothing to pin from here.
   - rule: unpinnable-action
-    uses: getsentry/action-release@d55c8c3b7375607e972b710f12926b676d89d7d2
+    uses: getsentry/action-release@83a53cd388fe80bdcb17f99958e3639774b6df01
     reason: the action references its image by tag; not pinnable from the caller
   # The point of this workflow: it runs the default branch's copy, which a pull request cannot
   # change, holds the App key there, and treats the pull_request run's patch as untrusted
