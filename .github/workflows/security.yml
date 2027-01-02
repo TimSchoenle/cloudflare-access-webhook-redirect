@@ -26,6 +26,11 @@ jobs:
   # .github/jactionlint.yaml turns off the rules this repository does not want.
   action-lint:
     name: Action Lint
+    # Skipped on the release App's release-please pull requests: they change no workflow.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
