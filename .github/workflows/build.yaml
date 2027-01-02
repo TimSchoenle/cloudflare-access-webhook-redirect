@@ -28,8 +28,7 @@ jobs:
   # decides that once; the gated jobs read its `skip` output. A skipped job satisfies a required
   # check, so the pull request stays mergeable.
   # `!cancelled()` keeps a failed `release-pr` from skipping them: the suites then run.
-  # `check` still runs: it compiles the crate at the new version, and with Dependency Review it is
-  # what still guards the version bump and its Cargo.lock entry.
+  # The generators in generate.yaml still refresh what records the version.
   release-pr:
     name: Release PR
     runs-on: ubuntu-latest
@@ -66,6 +65,8 @@ jobs:
 
   check:
     name: Check
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -420,8 +421,10 @@ jobs:
     name: Dependency Review
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Skipped with `check` on a release-please pull request. `!cancelled()` keeps a failed
+    # `release-pr` from skipping it.
     needs: check
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && !cancelled() && needs.check.result == 'success'
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1

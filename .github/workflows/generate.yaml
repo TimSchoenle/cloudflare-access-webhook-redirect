@@ -26,6 +26,11 @@ jobs:
   # job runs code the pull request chose: it holds no secret and hands on only a patch.
   fmt:
     name: Rust Format
+    # Skipped on the release App's release-please pull requests: they change no Rust source.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
